@@ -833,6 +833,65 @@ fieldset.thumbs legend { font-weight: 600; padding: 0; }
 .ai-panel.full .aip-rings { width: min(260px, 50vh); }
 @media (max-width: 420px) { .ai-panel .aip-ttl small { display: block; } .ai-panel .aip-head { padding: 14px 12px 4px; gap: 10px; } .ai-panel .aip-pane { padding-left: 12px; padding-right: 12px; } .ai-panel .aip-x, .ai-panel .aip-fs, .ai-panel .aip-new { width: 38px; height: 38px; } }
 @media (prefers-reduced-motion: reduce) { .aip-rings i, .aip-rings img { animation: none; } }
+
+/* ---- v6: enquiry form, videos, calculators, newsletter ---- */
+.vbox, .enq { margin: 28px 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
+.vbox-h, .enq-h { padding: 18px 22px 0; }
+.vbox-h h2, .enq-h h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.vbox-h p, .enq-h p { margin: 0; color: var(--muted); font-size: .9rem; }
+.vplay { position: relative; display: block; width: calc(100% - 44px); margin: 14px 22px 0; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: #111 center / cover no-repeat; cursor: pointer; }
+.vplay::after { content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: #e62117; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.vplay::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; margin: -11px 0 0 -7px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+.vplay:hover::after { background: #ff2d22; }
+.vplay iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vplay.on::before, .vplay.on::after { display: none; }
+.vcap { padding: 10px 22px 0; font-weight: 600; font-size: .95rem; }
+.vlinks { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 22px 18px; font-size: .9rem; }
+.vlinks a { color: var(--link); font-weight: 600; text-decoration: underline; }
+.vnote { color: var(--muted); font-size: .8rem; padding: 0 22px 16px; margin: -8px 0 0; }
+.enq-btns { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 22px 0; }
+.wa-btn { display: inline-flex; align-items: center; gap: 8px; background: #1fa855; color: #fff; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: .95rem; }
+.wa-btn:hover { background: #17924a; }
+.enq form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 22px 22px; }
+.enq label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .85rem; min-width: 0; }
+.enq label.full, .enq .enq-act, .enq .enq-msg { grid-column: 1 / -1; }
+.enq input, .enq textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box; }
+.enq input:focus, .enq textarea:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(131,56,236,.15); }
+.enq .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enq-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.enq-msg { font-size: .92rem; padding: 10px 14px; border-radius: 12px; }
+.enq-msg.ok { background: #e6f7ec; color: #135c2e; }
+.enq-msg.err { background: #fdecec; color: #8a1c1c; }
+.enq-msg a { text-decoration: underline; font-weight: 600; }
+.nl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 0 6px; border-top: 1px solid var(--line); margin-top: 8px; }
+.nl strong { font-size: 1rem; }
+.nl form { display: flex; gap: 8px; flex: 1 1 280px; max-width: 460px; }
+.nl input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.nl button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--grad); color: #fff; cursor: pointer; }
+.nl .enq-msg { flex-basis: 100%; }
+
+/* ---- v7: Hindi / English switch (Google Translate widget, hidden UI) ---- */
+.lang-btn { flex: none; height: 38px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 700 .85rem var(--font-body); cursor: pointer; white-space: nowrap; transition: border-color .2s, transform .2s; }
+.lang-btn:hover { border-color: var(--purple); transform: translateY(-1px); }
+.ac-lang { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); font-weight: 600; }
+body > .skiptranslate, iframe.skiptranslate, .goog-te-banner-frame { display: none !important; }
+body { top: 0 !important; }
+#gt_el, .goog-te-gadget, #goog-gt-tt, .goog-tooltip, .goog-te-balloon-frame { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+@media (max-width: 640px) { .site-header .lang-btn { height: 34px; padding: 0 10px; font-size: .78rem; } }
+
+.calc-sec { padding-top: 12px; }
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow-sm); }
+.calc h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.calc p.s { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+.calc .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.calc label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .82rem; min-width: 0; }
+.calc input, .calc select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box; min-width: 0; }
+.calc .out { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.calc .out div { background: var(--surface2); border-radius: 12px; padding: 9px 12px; font-size: .8rem; color: var(--muted); }
+.calc .out b { display: block; color: var(--ink); font-size: 1.05rem; }
+@media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } .enq form { grid-template-columns: 1fr; } .vplay { width: calc(100% - 32px); margin-left: 16px; margin-right: 16px; } .vbox-h, .enq-h, .vcap, .vlinks, .vnote, .enq-btns { padding-left: 16px; padding-right: 16px; } .enq form { padding-left: 16px; padding-right: 16px; } .calc .row { grid-template-columns: 1fr 1fr; } }
 </style><script>(function(){try{var t=localStorage.getItem('sneh-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}document.documentElement.classList.add('js')})()</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://snehelastic.com/#organization","name":"SNEH ELASTIC THREADS PRIVATE LIMITED","alternateName":"SNEH ELASTIC","url":"https://snehelastic.com","logo":{"@type":"ImageObject","url":"https://blog.snehelastic.com/assets/logo.png","width":192,"height":192},"email":"snehelastic@gmail.com","sameAs":["https://www.facebook.com/p/SNEH-Elastic-Threads-61569969873055/","https://www.instagram.com/snehelastic/","https://www.youtube.com/@snehelastic","https://x.com/snehelastic","https://www.linkedin.com/company/snehelasticthreadpvtltd/"],"contactPoint":[{"@type":"ContactPoint","telephone":"+91-9953310549","contactType":"customer support","areaServed":"IN","availableLanguage":["English","Hindi"]},{"@type":"ContactPoint","telephone":"+91-8810533549","contactType":"sales","areaServed":"IN","availableLanguage":["English","Hindi"]},{"@type":"ContactPoint","telephone":"+91-9310468741","contactType":"technical support","areaServed":"IN","availableLanguage":["English","Hindi"]}]},{"@type":"WebSite","@id":"https://blog.snehelastic.com/#website","url":"https://blog.snehelastic.com/","name":"SNEH ELASTIC BLOG","publisher":{"@id":"https://snehelastic.com/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":"https://blog.snehelastic.com/index.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Blog","@id":"https://blog.snehelastic.com/#blog","url":"https://blog.snehelastic.com/","name":"SNEH ELASTIC BLOG","publisher":{"@id":"https://snehelastic.com/#organization"},"blogPost":[{"@type":"BlogPosting","headline":"What Is Elastic? A Complete Beginner's Guide to Stretch Materials","url":"https://blog.snehelastic.com/articles/what-is-elastic-beginners-guide.html"},{"@type":"BlogPosting","headline":"How Elastic Is Made: From Raw Material to Finished Roll","url":"https://blog.snehelastic.com/articles/how-elastic-is-made.html"},{"@type":"BlogPosting","headline":"Woven vs Knitted vs Braided Elastic: Which One Do You Need?","url":"https://blog.snehelastic.com/articles/woven-knitted-braided-elastic.html"},{"@type":"BlogPosting","headline":"Choosing the Right Elastic Width for Every Project","url":"https://blog.snehelastic.com/articles/choosing-right-elastic-width.html"},{"@type":"BlogPosting","headline":"Elastic Stretch Ratio and Recovery: Understanding the Numbers","url":"https://blog.snehelastic.com/articles/elastic-stretch-ratio-and-recovery.html"},{"@type":"BlogPosting","headline":"How to Care for Elastic So It Lasts Years","url":"https://blog.snehelastic.com/articles/how-to-care-for-elastic.html"},{"@type":"BlogPosting","headline":"Natural Rubber vs Synthetic Rubber in Elastic Manufacturing","url":"https://blog.snehelastic.com/articles/natural-vs-synthetic-rubber-elastic.html"},{"@type":"BlogPosting","headline":"The Rubber Tree: Where Natural Rubber Begins","url":"https://blog.snehelastic.com/articles/rubber-tree-hevea-brasiliensis.html"},{"@type":"BlogPosting","headline":"Latex Tapping: How Rubber Is Harvested Sustainably","url":"https://blog.snehelastic.com/articles/latex-tapping-sustainable-harvest.html"},{"@type":"BlogPosting","headline":"Vulcanization: The Discovery That Made Rubber Useful","url":"https://blog.snehelastic.com/articles/vulcanization-history-and-science.html"},{"@type":"BlogPosting","headline":"Rubber Thread: Properties, Grades and Uses","url":"https://blog.snehelastic.com/articles/rubber-thread-grades-and-uses.html"},{"@type":"BlogPosting","headline":"Rubber Covered Elastic: Anatomy, Benefits and Applications","url":"https://blog.snehelastic.com/articles/rubber-covered-elastic-anatomy-and-uses.html"}]}]}</script>
 <style>.progress{display:none}.article-mode .progress{display:block}</style></head>
 <body class="home"><div class="progress" id="progress"></div>
@@ -7993,4 +8052,247 @@ window.SNEH_INDEX=[{"s":"what-is-elastic-beginners-guide","t":"What Is Elastic? 
   });
   window.addEventListener('hashchange',route); route();
 })();</script>
-</body></html>
+<script>
+/* SNEH v6: enquiry (email), WhatsApp, YouTube videos, calculators, newsletter */
+(function () {
+  'use strict';
+  var MAIL = 'snehelastic@gmail.com', WA = '919953310549';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
+  var V = {
+    factory: ['zU8wU7yQP9I', 'Round elastic band production: an elastic factory tour'],
+    woven: ['du-KculnM-U', 'How elastic tape is made on a needle loom'],
+    types: ['RWV-5q6Eio8', 'Sew Elastic: stretch your options'],
+    thread: ['K0epWyHCwqo', 'Latex rubber thread'],
+    cover: ['b81Aiw1773s', 'Rubber covering machine in action'],
+    coveryarn: ['SDD6h2o6ZfI', 'Yarn covering machine'],
+    tapping: ['9AOn_kWVkvA', 'Rubber tapping: extracting latex from a rubber tree'],
+    natrubber: ['g2mIaOuHQkk', 'How natural rubber is produced from trees'],
+    sheet: ['cOmo0ybReW8', 'From rubber tapping to sheet making'],
+    vulc: ['8wY13n60sIQ', 'What is vulcanization of rubber'],
+    natsyn: ['RsYqbHRbk3Y', 'Natural and synthetic rubbers'],
+    spxmade: ['y_Occ46p1Eg', 'How spandex fibres are made in a factory'],
+    spxlycra: ['6b__Q70pNFM', 'Elastane vs spandex'],
+    spxhist: ['I0iqNEMc7-E', 'The history of spandex'],
+    spx101: ['GMWXKC4WudU', 'Spandex 101: everything you wanted to know'],
+    denim: ['EGko0G52U-w', 'LYCRA fibre in stretch denim'],
+    count: ['GF0If5cEUSU', 'Understanding yarn count: Ne, Tex, Denier'],
+    sew: ['Rs4rwfIZut8', 'How to sew stretch fabric'],
+    dye: ['CC0SI0JsWZ4', 'The science of textile dyeing']
+  };
+  var MAP = [
+    [/how-elastic-is-made|textile-elastic-factory|elastic-cord-vs-flat|testing-elastic|common-elastic-problems|choosing-right-elastic-width/, 'factory'],
+    [/narrow-fabric-looms|jacquard|woven-knitted-braided/, 'woven'],
+    [/what-is-elastic-beginners|elastic-waistband|elastic-stretch-ratio/, 'types'],
+    [/rubber-thread-grades/, 'thread'], [/rubber-covered-elastic/, 'cover'], [/covered-yarn|bare-spandex/, 'coveryarn'],
+    [/latex-tapping|rubber-tree-hevea|rubber-plantation|smallholder|rubber-tree-diseases/, 'tapping'],
+    [/latex-processing|rubber-price|rubber-recycling/, 'sheet'], [/latex-dipped|latex-allergy/, 'natrubber'],
+    [/vulcanization|rubber-compounding/, 'vulc'], [/natural-vs-synthetic/, 'natsyn'],
+    [/how-spandex-fibre/, 'spxmade'], [/spandex-vs-lycra/, 'spxlycra'], [/history-of-spandex/, 'spxhist'],
+    [/spandex-in-denim/, 'denim'],
+    [/spandex|heat-setting/, 'spx101'],
+    [/denier-tex|read-a-thread|yarn-twist|textured-and-bulked/, 'count'],
+    [/sewing-thread|overlock|thread-tension|thread-lubrication|polyester-vs-nylon|types-of-threads|cotton-thread|embroidery-thread/, 'sew'],
+    [/dyed|dyeing|dyes|colour-fastness|colour-elastic|pantone|choosing-colours|colourful/, 'dye']
+  ];
+  function pickVideo(slug) { if (!slug) return null; for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(slug)) return V[MAP[i][1]]; return null; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function titleFor(c) {
+    var v = c.closest('.view'); if (v && v.getAttribute('data-stitle')) return v.getAttribute('data-stitle');
+    var n = c; while (n && n !== document.body) { var h1 = n.querySelector && n.querySelector('h1'); if (h1 && h1.textContent.trim()) return h1.textContent.trim(); n = n.parentNode; }
+    return document.title.replace(/\s*\|.*$/, '');
+  }
+  function send(payload, done) {
+    var body = {}; for (var k in payload) body[k] = payload[k];
+    body._captcha = 'false'; body._template = 'table';
+    try {
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { done(r.ok && String(j.success) !== 'false', j); }); })
+        .catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  function mailto(sub, body) { return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body); }
+  function cooldown() { try { var t = +localStorage.getItem('sneh_enq_t') || 0; return Date.now() - t < 20000; } catch (e) { return false; } }
+  function stamp() { try { localStorage.setItem('sneh_enq_t', String(Date.now())); } catch (e) {} }
+
+  function videoHtml(title, slug) {
+    var v = pickVideo(slug), q = encodeURIComponent(title.replace(/[:?].*$/, '').slice(0, 80) + ' elastic');
+    var more = 'https://www.youtube.com/results?search_query=' + q;
+    if (!v) return '<section class="vbox" data-vbox><div class="vbox-h"><h2>Watch more on YouTube</h2><p>Find videos about this topic from creators around the world.</p></div><div class="vlinks"><a href="' + more + '" target="_blank" rel="noopener">Search videos about this topic &rarr;</a><a href="https://www.youtube.com/@snehelastic" target="_blank" rel="noopener">SNEH ELASTIC on YouTube &rarr;</a></div></section>';
+    return '<section class="vbox" data-vbox><div class="vbox-h"><h2>Watch: related video</h2><p>A video that goes with this article.</p></div>' +
+      '<button type="button" class="vplay" data-vid="' + v[0] + '" style="background-image:url(https://i.ytimg.com/vi/' + v[0] + '/hqdefault.jpg)" aria-label="Play video: ' + esc(v[1]) + '"></button>' +
+      '<div class="vcap">' + esc(v[1]) + '</div>' +
+      '<div class="vlinks"><a href="https://www.youtube.com/watch?v=' + v[0] + '" target="_blank" rel="noopener">Open on YouTube &rarr;</a><a href="' + more + '" target="_blank" rel="noopener">More videos on this topic &rarr;</a></div>' +
+      '<p class="vnote">Video by an independent YouTube creator, not made by SNEH ELASTIC.</p></section>';
+  }
+  function enqHtml(title) {
+    var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello SNEH ELASTIC, I read "' + title + '" on your blog and I have an enquiry.');
+    return '<section class="enq" data-enq><div class="enq-h"><h2>Send us an enquiry</h2><p>Tell us what you need. Your enquiry goes straight to our team by email.</p></div>' +
+      '<div class="enq-btns"><a class="wa-btn" href="' + wa + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h16v12H9l-5 4z"/></svg>Chat on WhatsApp</a></div>' +
+      '<form novalidate><label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>' +
+      '<label>Phone number<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>' +
+      '<label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>' +
+      '<label>Product or topic<input name="topic" type="text" maxlength="160" value="' + esc(title) + '"></label>' +
+      '<label class="full">Your requirement (type, width, colour, quantity)<textarea name="message" rows="3" maxlength="1200" required></textarea></label>' +
+      '<label class="hp" aria-hidden="true">Leave empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>' +
+      '<div class="enq-act"><button class="btn primary" type="submit">Send enquiry</button></div><div class="enq-msg" role="status" hidden></div></form></section>';
+  }
+  function enhance(root) {
+    [].forEach.call((root || document).querySelectorAll('.contact:not([data-enh])'), function (c) {
+      c.setAttribute('data-enh', '1');
+      var v = c.closest('.view'), slug = v ? v.getAttribute('data-skey') : '', title = titleFor(c);
+      var wrap = document.createElement('div'); wrap.innerHTML = videoHtml(title, slug) + enqHtml(title);
+      while (wrap.firstChild) c.parentNode.insertBefore(wrap.firstChild, c);
+    });
+  }
+  function msg(box, kind, html) { box.className = 'enq-msg ' + kind; box.innerHTML = html; box.hidden = false; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.vplay'); if (!b || b.classList.contains('on')) return;
+    b.classList.add('on'); b.style.backgroundImage = 'none';
+    var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen', ''); f.title = 'YouTube video player';
+    b.appendChild(f);
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target; var isEnq = f.closest && f.closest('.enq'), isNl = f.closest && f.closest('.nl');
+    if (!isEnq && !isNl) return; e.preventDefault();
+    var box = f.querySelector('.enq-msg'), btn = f.querySelector('button[type=submit],button:not([type])');
+    var fd = {}; [].forEach.call(f.elements, function (el) { if (el.name) fd[el.name] = (el.value || '').trim(); });
+    if (fd._honey) return;
+    if (isEnq) {
+      var digits = (fd.phone || '').replace(/\D/g, '');
+      if (!fd.name || digits.length < 10 || !fd.message) { msg(box, 'err', 'Please enter your name, a phone number with at least 10 digits, and your requirement.'); return; }
+      if (fd.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.email)) { msg(box, 'err', 'That email address does not look right.'); return; }
+    } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.email || '')) { msg(box, 'err', 'Please enter a valid email address.'); return; }
+    if (cooldown()) { msg(box, 'err', 'Please wait a few seconds before sending again.'); return; }
+    var payload, sub, plain;
+    if (isEnq) {
+      sub = 'Blog enquiry: ' + (fd.topic || 'SNEH ELASTIC BLOG');
+      payload = { name: fd.name, phone: fd.phone, email: fd.email || 'not given', topic: fd.topic, message: fd.message, page: location.href, _subject: sub };
+      if (fd.email) payload._replyto = fd.email;
+      plain = 'Name: ' + fd.name + '\nPhone: ' + fd.phone + '\nEmail: ' + (fd.email || '-') + '\nTopic: ' + fd.topic + '\n\n' + fd.message + '\n\nPage: ' + location.href;
+    } else {
+      sub = 'Blog newsletter signup'; payload = { email: fd.email, page: location.href, _subject: sub, _replyto: fd.email };
+      plain = 'Please add this email to the blog newsletter: ' + fd.email;
+    }
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Sending...'; box.hidden = true;
+    send(payload, function (ok) {
+      btn.disabled = false; btn.textContent = old;
+      if (ok) { stamp(); f.reset(); var t = f.querySelector('input[name=topic]'); if (t && fd.topic) t.value = fd.topic; msg(box, 'ok', isEnq ? 'Thank you. Your enquiry has been sent to our team. We will contact you soon.' : 'Thank you. You are on our list.'); }
+      else msg(box, 'err', 'We could not send this just now. Please <a href="' + mailto(sub, plain) + '">send it by email</a> or use WhatsApp / call.');
+    });
+  });
+
+  /* calculators on the home page */
+  function calcHtml() {
+    return '<section class="wrap section calc-sec" id="tools"><div class="sec-head"><h2>Handy calculators</h2><p>Quick tools for elastic and yarn work.</p></div><div class="calc-grid">' +
+      '<div class="calc" data-calc="yarn"><h3>Yarn size converter</h3><p class="s">Enter one value and see the others.</p><div class="row"><label>Value<input type="number" inputmode="decimal" min="0" step="any" value="70" data-in></label><label>Unit<select data-unit><option value="den">Denier</option><option value="tex">Tex</option><option value="dtex">Decitex</option><option value="ne">Cotton count (Ne)</option><option value="nm">Metric count (Nm)</option></select></label></div><div class="out" data-out></div></div>' +
+      '<div class="calc" data-calc="stretch"><h3>Stretch and recovery</h3><p class="s">Measure a sample before, while and after stretching.</p><div class="row"><label>Relaxed length<input type="number" inputmode="decimal" min="0" step="any" value="100" data-a></label><label>Stretched length<input type="number" inputmode="decimal" min="0" step="any" value="250" data-b></label><label>Length after release<input type="number" inputmode="decimal" min="0" step="any" value="104" data-c></label></div><div class="out" data-out></div></div>' +
+      '</div></section>';
+  }
+  function fmt(n) { if (!isFinite(n)) return '-'; var a = Math.abs(n); return a >= 100 ? n.toFixed(0) : a >= 10 ? n.toFixed(1) : n.toFixed(2); }
+  function run(c) {
+    var o = c.querySelector('[data-out]');
+    if (c.getAttribute('data-calc') === 'yarn') {
+      var v = parseFloat(c.querySelector('[data-in]').value), u = c.querySelector('[data-unit]').value, tex;
+      if (!(v > 0)) { o.innerHTML = '<div>Enter a value above zero.</div>'; return; }
+      tex = u === 'den' ? v / 9 : u === 'tex' ? v : u === 'dtex' ? v / 10 : u === 'ne' ? 590.54 / v : 1000 / v;
+      o.innerHTML = '<div>Denier<b>' + fmt(tex * 9) + '</b></div><div>Tex<b>' + fmt(tex) + '</b></div><div>Decitex<b>' + fmt(tex * 10) + '</b></div><div>Cotton count (Ne)<b>' + fmt(590.54 / tex) + '</b></div><div>Metric count (Nm)<b>' + fmt(1000 / tex) + '</b></div>';
+    } else {
+      var a = parseFloat(c.querySelector('[data-a]').value), b = parseFloat(c.querySelector('[data-b]').value), r = parseFloat(c.querySelector('[data-c]').value);
+      if (!(a > 0) || !(b >= a)) { o.innerHTML = '<div>Stretched length must be at least the relaxed length.</div>'; return; }
+      var rec = b > a ? (b - r) / (b - a) * 100 : NaN;
+      o.innerHTML = '<div>Elongation<b>' + fmt((b - a) / a * 100) + '%</b></div><div>Draft (stretch ratio)<b>' + fmt(b / a) + ' x</b></div><div>Recovery<b>' + fmt(rec) + '%</b></div><div>Permanent set<b>' + fmt((r - a) / a * 100) + '%</b></div>';
+    }
+  }
+  function mountCalc() {
+    var home = document.getElementById('v-home'); if (!home || document.getElementById('tools')) return;
+    var anchor = document.getElementById('topics'); var w = document.createElement('div'); w.innerHTML = calcHtml(); var sec = w.firstChild;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor); else home.appendChild(sec);
+    [].forEach.call(sec.querySelectorAll('.calc'), function (c) { c.addEventListener('input', function () { run(c); }); c.addEventListener('change', function () { run(c); }); run(c); });
+  }
+  function mountNews() {
+    var cp = document.querySelector('.site-footer .copy'); if (!cp || document.querySelector('.nl')) return;
+    var d = document.createElement('div'); d.className = 'wrap nl';
+    d.innerHTML = '<strong>Get new articles by email</strong><form novalidate><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Your email"><button type="submit">Subscribe</button></form><div class="enq-msg" role="status" hidden></div>';
+    cp.parentNode.insertBefore(d, cp);
+  }
+  function init() { mountCalc(); mountNews(); enhance(document); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  var t = null; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { enhance(document); }, 120); }).observe(document.body, { childList: true, subtree: true });
+})();
+</script><script>
+/* SNEH v7: Hindi / English using the free Google Translate website widget */
+(function () {
+  'use strict';
+  var KEY = 'sneh_lang';
+  function getLang() { try { return localStorage.getItem(KEY) === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } }
+  function setCookie(on) {
+    var host = location.hostname, exp = 'Thu, 01 Jan 1970 00:00:00 GMT', v = on ? '/en/hi' : '';
+    var tail = on ? '; path=/' : '; expires=' + exp + '; path=/';
+    document.cookie = 'googtrans=' + v + tail;
+    if (host.indexOf('.') > -1) { document.cookie = 'googtrans=' + v + tail + '; domain=' + host; document.cookie = 'googtrans=' + v + tail + '; domain=.' + host; }
+  }
+  var lang = getLang();
+  document.documentElement.setAttribute('data-sneh-lang', lang);
+
+  /* keep brand names and phone numbers as they are; only the open page is translated */
+  function protect() {
+    [].forEach.call(document.querySelectorAll('.brand, .brand-text, .tel, .lang-btn, .vplay, .logo-mark, .tick, .vtick, code'), function (n) { n.setAttribute('translate', 'no'); });
+  }
+  function syncViews() {
+    [].forEach.call(document.querySelectorAll('.view'), function (v) {
+      if (v.hidden) { if (v.getAttribute('translate') !== 'no') v.setAttribute('translate', 'no'); }
+      else if (v.hasAttribute('translate')) v.removeAttribute('translate');
+    });
+  }
+  function label() { return lang === 'hi' ? 'English' : 'हिन्दी'; }
+  function paintButtons() { [].forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) { b.textContent = label(); b.setAttribute('aria-label', lang === 'hi' ? 'Switch to English' : 'Switch to Hindi'); }); }
+  function toggle() {
+    var next = lang === 'hi' ? 'en' : 'hi';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    setCookie(next === 'hi');
+    location.reload();
+  }
+  function mount() {
+    if (!document.querySelector('.site-header .lang-btn')) {
+      var s = document.getElementById('searchBtn'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'lang-btn'; b.setAttribute('data-lang-toggle', ''); b.setAttribute('translate', 'no');
+      if (s && s.parentNode) s.parentNode.insertBefore(b, s.nextSibling);
+    }
+    var card = document.querySelector('#acctSheet .sheet-card');
+    if (card && !card.querySelector('.ac-lang')) {
+      var d = document.createElement('div'); d.className = 'ac-lang'; d.setAttribute('translate', 'no');
+      d.innerHTML = '<span>Language / भाषा</span><button type="button" class="lang-btn" data-lang-toggle></button>';
+      var bar = card.querySelector('.sheet-bar'); if (bar) bar.parentNode.insertBefore(d, bar.nextSibling); else card.insertBefore(d, card.firstChild);
+    }
+    paintButtons();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lang-toggle]'); if (b) { e.preventDefault(); toggle(); } });
+
+  function combo() { return document.querySelector('select.goog-te-combo'); }
+  function fire(el, v) { el.value = v; el.dispatchEvent(new Event('change')); }
+  var rt = null;
+  function retranslate() {
+    if (lang !== 'hi') return; clearTimeout(rt);
+    rt = setTimeout(function () { var c = combo(); if (!c) return; fire(c, 'en'); setTimeout(function () { var c2 = combo(); if (c2) fire(c2, 'hi'); }, 350); }, 400);
+  }
+  function loadGoogle() {
+    window.googleTranslateElementInit = function () {
+      try { new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,hi', autoDisplay: false }, 'gt_el'); } catch (e) {}
+    };
+    var s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; s.async = true;
+    s.onerror = function () { var m = document.createElement('div'); m.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:200;background:#222;color:#fff;padding:12px 14px;border-radius:12px;font:14px/1.4 sans-serif;text-align:center'; m.textContent = 'Hindi translation could not load. Please check your internet connection.'; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 4000); };
+    document.head.appendChild(s);
+  }
+  function init() {
+    var g = document.createElement('div'); g.id = 'gt_el'; g.setAttribute('translate', 'no'); document.body.appendChild(g);
+    mount(); protect(); syncViews();
+    if (lang === 'hi') { setCookie(true); loadGoogle(); }
+    window.addEventListener('hashchange', function () { setTimeout(function () { syncViews(); protect(); retranslate(); }, 60); });
+    var t = null;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { mount(); protect(); }, 150); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { syncViews(); }).observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script></body></html>
