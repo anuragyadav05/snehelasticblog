@@ -506,10 +506,10 @@ fieldset.thumbs legend { font-weight: 600; padding: 0; }
   .article-page .theme-btn, .article-mode .theme-btn { display: grid; }
   .bar { position: relative; justify-content: center; }
   .site-header .actions { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); gap: 0; }
-  .site-header .brand { position: relative; width: min(250px, 62vw); height: 48px; justify-content: center; perspective: 400px; }
+  .site-header .brand { position: relative; width: min(290px, 74vw); height: 48px; justify-content: center; perspective: 400px; }
   .site-header .brand .logo-mark { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; opacity: 0; animation: brandLogo 9s ease-in-out infinite; }
-  .site-header .brand-text { position: absolute; inset: 0; display: flex !important; align-items: center; justify-content: center; font-size: 1.15rem; gap: .3em; white-space: nowrap; opacity: 0; animation: brandName 9s ease-in-out infinite; }
-  .site-header .brand-text i { display: none; }
+  .site-header .brand-text { position: absolute; inset: 0; display: flex !important; align-items: center; justify-content: center; font-size: 1.02rem; gap: .28em; white-space: nowrap; opacity: 0; animation: brandName 9s ease-in-out infinite; }
+  .site-header .brand-text i { display: inline; }
   .site-header .brand:hover .logo-mark { transform: none; }
   /* bottom floating menu */
   .mnav { display: grid; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 70; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(27, 16, 48, .24); }
@@ -912,6 +912,31 @@ fieldset.thumbs legend { font-weight: 600; padding: 0; }
   .lg-form-wrap h2 { font-size: 1.6rem; }
   .login-full .modal-x { right: 14px; top: 14px; }
 }
+
+/* ---- v12: phone login page, tidy and nothing cut ---- */
+@media (max-width: 860px) {
+  .modal.login-full { height: 100vh; height: 100dvh; }
+  .login-full .login-card { display: block; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .login-full .modal-x { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); width: 40px; height: 40px; z-index: 10; background: rgba(255, 255, 255, .95); color: #1b1030; border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+  .lg-side { display: block; padding: calc(16px + env(safe-area-inset-top, 0px)) 64px 18px 16px; min-height: 0; }
+  .lg-blob.b1 { width: 200px; height: 200px; top: -70px; right: -60px; }
+  .lg-blob.b2 { width: 180px; height: 180px; bottom: -80px; }
+  .lg-in { flex-direction: row; align-items: center; gap: 12px; max-width: none; }
+  .lg-logos { padding: 7px 12px; border-radius: 16px; gap: 10px; flex: none; }
+  .lg-logos img { width: 36px; height: 36px; }
+  .lg-bar { height: 26px; }
+  .lg-hero, .lg-points { display: none; }
+  .lg-eyebrow { display: block; margin: 0; font-size: .74rem; letter-spacing: .14em; line-height: 1.35; color: #d3c8ff; min-width: 0; }
+  .lg-main { display: block; padding: 24px 18px calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .lg-form-wrap { max-width: 480px; margin: 0 auto; }
+  .lg-form-wrap h2 { font-size: 1.55rem; }
+  .lg-form-wrap .sub { margin-bottom: 16px; }
+  .g-btn { padding: 12px 16px; }
+  .login-full input { font-size: 16px; }
+  .login-full .no-acct a { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) { .lg-eyebrow { font-size: .68rem; letter-spacing: .1em; } .lg-logos img { width: 32px; height: 32px; } .lg-main { padding-left: 14px; padding-right: 14px; } }
+@media (max-height: 560px) and (max-width: 860px) { .lg-side { padding-bottom: 12px; } .lg-main { padding-top: 16px; } }
 
 
 /* ---- v10: no SNEH AI button in articles, translate loader, no calculators on phone ---- */
@@ -7612,10 +7637,17 @@ window.SNEH_INDEX=[{"s":"what-is-elastic-beginners-guide","t":"What Is Elastic? 
   /* account sheet */
   function openSheet() { sheet.hidden = false; document.body.style.overflow = 'hidden'; render(); counts(); paint(); var c = sheet.querySelector('[data-sheet-close]'); if (c) c.focus(); }
   function closeSheet() { sheet.hidden = true; document.body.style.overflow = ''; paint(); }
-  nav.querySelector('[data-nav=account]').addEventListener('click', function (e) { e.stopPropagation(); if (sheet.hidden) openSheet(); else closeSheet(); });
+  function flaggedIn() { try { return localStorage.getItem('sneh-auth') === '1'; } catch (e) { return false; } }
+  nav.querySelector('[data-nav=account]').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!sheet.hidden) { closeSheet(); return; }
+    if (!user && !flaggedIn()) { S.openLogin(); return; }
+    openSheet();
+  });
   sheet.addEventListener('click', function (e) { if (e.target.closest('[data-sheet-close]') || e.target.closest('.ac-links a:not([target])')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   $('acLogin').addEventListener('click', function () { closeSheet(); S.openLogin(); });
+  S.onUser(function (u) { if (!u && !sheet.hidden && !flaggedIn()) { closeSheet(); } });
   $('acLogout').addEventListener('click', function () { S.start().then(function (c) { return c.auth.signOut(); }).then(closeSheet, closeSheet); });
 
   function render() {
@@ -8359,16 +8391,22 @@ window.SNEH_INDEX=[{"s":"what-is-elastic-beginners-guide","t":"What Is Elastic? 
     document.body.appendChild(loadEl);
   }
   function hideLoader() { clearInterval(doneT); if (loadEl) { var e = loadEl; loadEl = null; e.classList.add('out'); setTimeout(function () { e.remove(); }, 250); } }
-  function waitDone() {
-    var n = 0; clearInterval(doneT);
-    doneT = setInterval(function () { n++; if (document.documentElement.classList.contains('translated-ltr') || n > 60) { clearInterval(doneT); setTimeout(hideLoader, 350); } }, 200);
-  }
+  function translated() { return document.documentElement.classList.contains('translated-ltr'); }
   function start() {
     if (loading || on) return; loading = true; routeAt = location.hash; syncViews(); protect(); paint(); showLoader();
+    setCookie(true);
+    var giveUp = function () { loading = false; on = false; clearInterval(doneT); hideLoader(); setCookie(false); var c = combo(); if (c && translated()) fire(c, 'en'); paint(); toast('Translation could not load. Please check your internet connection and try again.'); };
     loadGoogle(function () {
-      if (location.hash !== routeAt) { loading = false; hideLoader(); paint(); return; }
-      syncViews(); fire(combo(), 'hi'); loading = false; on = true; paint(); waitDone();
-    }, function () { loading = false; on = false; hideLoader(); paint(); toast('Translation could not load. Please check your internet connection and try again.'); });
+      if (location.hash !== routeAt) { loading = false; clearInterval(doneT); hideLoader(); paint(); return; }
+      syncViews(); var n = 0; clearInterval(doneT);
+      doneT = setInterval(function () {
+        if (location.hash !== routeAt) { clearInterval(doneT); loading = false; on = false; hideLoader(); paint(); return; }
+        if (translated()) { clearInterval(doneT); loading = false; on = true; paint(); setTimeout(hideLoader, 500); return; }
+        n++; var c = combo();
+        if (c && n % 3 === 1) { try { c.value = 'hi'; c.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {} }
+        if (n > 75) giveUp();
+      }, 250);
+    }, giveUp);
   }
   function stop() {
     if (!on && !loading) return; on = false; loading = false; hideLoader();
