@@ -7464,14 +7464,38 @@ window.SNEH_INDEX=[{"s":"what-is-elastic-beginners-guide","t":"What Is Elastic? 
     location.href = ACCT + '?continue=' + encodeURIComponent(backUrl()) + '&from=blog';
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted && gBtn) { gBtn.disabled = false; var gl = gBtn.querySelector('span'); if (gl) gl.textContent = 'Login with SNEH Account'; } });
-  /* returning from account.snehelastic.com with a sign-in token (?sneh_token= or #sneh_token=) */
+  /* returning from account.snehelastic.com with a sign-in token (query or hash; several names accepted) */
   (function () {
-    var m = (location.search + '&' + location.hash.replace(/^#\/?/, '&')).match(/[?&]sneh_token=([^&#]+)/);
-    if (!m) return;
-    var tok = decodeURIComponent(m[1]);
-    try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])sneh_token=[^&]*&?/, '$1').replace(/[?&]$/, '') + (location.hash.indexOf('sneh_token') > -1 ? '#/' : location.hash)); } catch (e) {}
-    loadFirebase().then(function (a) { return a.signInWithCustomToken(tok); }).then(function () { closeModal(); })
-      .catch(function () { if (window.console) console.warn('SNEH Account sign-in failed'); });
+    var NAMES = ['sneh_token', 'token', 'customToken', 'custom_token', 'ct', 'authToken', 'auth_token', 'sso_token', 'sso'];
+    var raw = location.search.replace(/^\?/, '') + '&' + location.hash.replace(/^#\/?/, '').replace(/^[^?&=]*[?&]/, '');
+    var tok = '', usedName = '';
+    raw.split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i < 1) return; var k = kv.slice(0, i);
+      if (!tok && NAMES.indexOf(k) > -1) { try { tok = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, '%2B')); } catch (e) { tok = kv.slice(i + 1); } usedName = k; }
+    });
+    if (!tok) return;
+    try {
+      var q = location.search.replace(/^\?/, '').split('&').filter(function (kv) { return NAMES.indexOf(kv.split('=')[0]) < 0 && kv; }).join('&');
+      var h = location.hash; if (NAMES.some(function (n) { return h.indexOf(n + '=') > -1; })) h = '#/';
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + h);
+    } catch (e) {}
+    function banner(kind, text) {
+      var d = document.createElement('div'); d.setAttribute('translate', 'no');
+      d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:400;max-width:560px;margin:0 auto;padding:13px 16px;border-radius:14px;font:600 14px/1.45 system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);color:#fff;background:' + (kind === 'ok' ? '#17803d' : '#b3261e');
+      d.textContent = text; document.body.appendChild(d); setTimeout(function () { d.remove(); }, kind === 'ok' ? 3500 : 12000);
+    }
+    loadFirebase().then(function (a) {
+      return a.signInWithCustomToken(tok);
+    }).then(function (res) {
+      closeModal(); banner('ok', 'Signed in with your SNEH Account' + (res && res.user && res.user.email ? ' (' + res.user.email + ')' : ''));
+    }).catch(function (err) {
+      var c = (err && err.code) || (err && err.message) || 'unknown';
+      if (window.console) console.warn('SNEH Account sign-in failed', usedName, err);
+      var hint = c === 'auth/invalid-custom-token' ? ' The account site sent a token the blog cannot use (it must be a Firebase CUSTOM token created with Admin SDK for the same Firebase project).'
+        : c === 'auth/custom-token-mismatch' ? ' The token belongs to a different Firebase project than this blog.'
+        : c === 'auth/network-request-failed' ? ' Check your internet connection.' : '';
+      banner('err', 'SNEH Account sign-in failed (' + c + ').' + hint);
+    });
   })();
 
   forgotBtn.addEventListener('click', function () {
