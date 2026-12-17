@@ -1,39 +1,26 @@
-/* ===========================================================================
-   "Login with Sneh Elastic account" for blog.snehelastic.com (and any other site)
-   Copy the two parts below into the other website.
-   =========================================================================== */
+/* blog.snehelastic.com: "Login with SNEH Account" (same Firebase project as account.snehelastic.com) */
 
-/* ---------- PART 1: the button (runs in the browser) ---------- */
-// <button id="snehLogin">Login with Sneh Elastic Account</button>
+// 1) The button. On desktop it opens a small pop-up; on phones (or if the pop-up is blocked) it opens full screen.
+//    Change from=blog to from=ai on the SNEH AI site (and use its own callback address as continue).
 document.getElementById('snehLogin')?.addEventListener('click', () => {
-  const state = crypto.randomUUID();                       // random value that we check when the person comes back
-  sessionStorage.setItem('sneh_state', state);
-  const back = location.origin + '/login';                 // the page on THIS site that finishes the sign-in (PART 2)
-  location.href = 'https://account.snehelastic.com/?redirect=' + encodeURIComponent(back) + '&state=' + state;
+  const link = 'https://account.snehelastic.com/?continue=' + encodeURIComponent(location.href) + '&from=blog';
+  const phone = matchMedia('(max-width: 900px)').matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if (phone) { location.href = link; return; }
+  const w = 480, h = 720, x = Math.round(screenX + (outerWidth - w) / 2), y = Math.round(screenY + (outerHeight - h) / 2);
+  // the window name must be exactly sneh_sso
+  const pop = window.open(link, 'sneh_sso', 'popup=yes,width=' + w + ',height=' + h + ',left=' + x + ',top=' + y);
+  if (!pop) location.href = link;      // pop-up blocked: normal full-page login
+  else pop.focus();
 });
 
-/* ---------- PART 2: the page that receives the person (runs in the browser, on /login) ---------- */
+// 2) On every page load of the blog: finish the sign-in if we came back with ?sneh_token=
+//    (use the same Firebase `auth` object your blog already uses)
 (async () => {
-  const p = new URLSearchParams(location.hash.slice(1));
-  if (!p.has('sneh_token') && !p.has('error')) return;
-  history.replaceState(null, '', location.pathname);       // remove the token from the address bar straight away
-  if (p.get('state') !== sessionStorage.getItem('sneh_state')) return alert('Sign-in could not be verified. Please try again.');
-  sessionStorage.removeItem('sneh_state');
-  if (p.get('error')) return;                              // the person pressed Cancel
-
-  // send the token to YOUR server, which checks it and starts your own session for this site
-  const res = await fetch('/api/sneh-login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                                               body: JSON.stringify({ idToken: p.get('sneh_token') }) });
-  if (res.ok) location.href = '/'; else alert('Sign-in failed. Please try again.');
+  const url = new URL(location.href), token = url.searchParams.get('sneh_token');
+  if (!token) return;
+  url.searchParams.delete('sneh_token');
+  history.replaceState(null, '', url.pathname + url.search + url.hash);   // remove the token from the address bar
+  try {
+    await firebase.auth().signInWithCustomToken(token);                    // modular SDK: signInWithCustomToken(auth, token)
+  } catch (e) { console.error(e); alert('Sign-in failed. Please try again.'); }
 })();
-
-/* ---------- PART 3: YOUR SERVER (example for Node / Cloudflare Worker). Never skip this check. ---------- */
-// Ask Google to verify the token. A valid answer gives the person's id (localId) and email.
-//
-// const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyDOyKI3LamM2jvpzE2DaS-set_JxBvfYPA',
-//   { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
-// if (!r.ok) return new Response('invalid', { status: 401 });
-// const user = (await r.json()).users[0];                 // user.localId = Sneh Elastic account id, user.email
-// ...find or create the matching member on your blog by user.localId / user.email, then start your own session cookie.
-//
-// With Firebase Admin instead: const decoded = await admin.auth().verifyIdToken(idToken);  // decoded.uid, decoded.email
